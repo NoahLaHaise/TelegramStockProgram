@@ -4,6 +4,10 @@ import StockScreener
 from WATCHLIST import WATCHLIST
 from Prompts.PromptBuilder import message_prompt
 from datetime import date, datetime
+import os
+
+# Set ENABLE_AI_SUMMARY=true in .env to turn the Gemini summary back on
+AI_SUMMARY_ENABLED = os.getenv("ENABLE_AI_SUMMARY", "false").lower() == "true"
 
 def send_alert():
     tele = TelegramMessenger()
@@ -23,8 +27,13 @@ def app_runner():
     send_alert()
 
     now = datetime.now()
+    if not AI_SUMMARY_ENABLED:
+        return
     if (now.hour == 16 and now.minute >= 25 and now.minute <= 59) or (now.hour == 11 and now.minute >= 29 and now.minute <= 59):
-        daily_chat() 
+        try:
+            daily_chat()
+        except Exception as e:
+            print(f"AI summary failed: {e}")
 
 def telegram_polling():
     """
