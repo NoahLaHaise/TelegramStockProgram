@@ -18,7 +18,7 @@ The Python component is the core of the project. It runs on a cron schedule and 
 Fetches data for each watchlist ticker using `yfinance` (price history, P/E ratio) and pulls technical indicators (RSI, MACD, Bollinger Bands) from the TradingView screener. Formats everything into a plain-text summary per ticker.
 
 **`WATCHLIST.py`**
-A simple list of ticker symbols to monitor. Edit this to add or remove stocks.
+Loads the tickers to monitor from the stock-MCP server's `watchlist.json` (default `~/Code/stock-MCP/Python/watchlist.json`, override with `WATCHLIST_PATH` in `.env`), so changes made through the MCP tools show up in the next alert. Falls back to a built-in default list if the file can't be read.
 
 **`API/TelegramMessenger.py`**
 Handles all communication with the Telegram Bot API. Automatically chunks messages longer than 4096 characters to stay within Telegram's limits.
